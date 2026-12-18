@@ -1,5 +1,6 @@
 package com.mstest.catalog.product;
 
+import com.mstest.catalog.exception.ProductNotFoundException;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
@@ -17,6 +18,11 @@ public class ProductService {
                 .stream()
                 .map(this::toDto)
                 .toList();
+    }
+    public ProductDto findById(Long id) {
+        Product product = repository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException(id));
+        return toDto(product);
     }
 
     public ProductDto create(CreateProductRequest request) {
