@@ -20,7 +20,7 @@
 
     <modules>
         <module>catalog</module>
-        <!-- order, inventory, gateway will be added here as they are created -->
+        <module>inventory</module>
     </modules>
 
     <properties>
