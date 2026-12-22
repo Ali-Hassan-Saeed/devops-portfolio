@@ -21,6 +21,7 @@
     <modules>
         <module>catalog</module>
         <module>inventory</module>
+        <module>order</module>
     </modules>
 
     <properties>
