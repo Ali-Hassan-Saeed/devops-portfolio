@@ -8,7 +8,7 @@ infrastructure and AWS.
 
 | # | Project | Status |
 |---|---------|--------|
-| 01 | Containerized Spring Boot Microservices Foundation | in progress |
+| 01 | Containerized Spring Boot Microservices Foundation | done |
 | 02 | AWS API Capability Lab | planned |
 | 03 | Terraform Infrastructure as Code for AWS | planned |
 | 04 | Kubernetes Engineering on a kubeadm Cluster | planned |
