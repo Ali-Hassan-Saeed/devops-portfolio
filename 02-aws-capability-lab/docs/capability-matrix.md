@@ -17,3 +17,17 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported · — not tested
 | get-object | ✅ | s3-probe-20261224-233537 | returns metadata + checksums |
 | delete-object | ✅ | s3-probe-20261224-233537 | |
 | delete-bucket | ✅ | s3-probe-20261224-233537 | |
+
+
+## DynamoDB
+
+| Operation | Emulator | Evidence | Notes |
+|---|---|---|---|
+| create-table | ✅ | dynamodb-probe-20261224-234752 | TableStatus=CREATING immediately; becomes ACTIVE; WarmThroughput defaults (12000/4000) |
+| describe-table | ✅ | dynamodb-probe-20261224-234752 | |
+| put-item | ✅ | dynamodb-probe-20261224-234752 | |
+| get-item | ✅ | dynamodb-probe-20261224-234752 | |
+| update-item | ✅ | dynamodb-probe-20261224-234752 | expression placeholders (#c, :v) work; ALL_NEW returns updated item |
+| scan | ✅ | dynamodb-probe-20261224-234752 | |
+| delete-item | ✅ | dynamodb-probe-20261224-234752 | |
+| delete-table | ✅ | dynamodb-probe-20261224-234752 | TableStatus=DELETING |

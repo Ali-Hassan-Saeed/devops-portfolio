@@ -1,0 +1,159 @@
+=== DynamoDB capability probe ===
+table: ms-test-ddb-1798145272
+
+CREATE table
+  PASS  create-table
+        {
+            "TableDescription": {
+                "AttributeDefinitions": [
+                    {
+                        "AttributeName": "id",
+                        "AttributeType": "S"
+                    }
+                ],
+                "TableName": "ms-test-ddb-1798145272",
+                "KeySchema": [
+                    {
+                        "AttributeName": "id",
+                        "KeyType": "HASH"
+                    }
+                ],
+                "TableStatus": "CREATING",
+                "CreationDateTime": "2026-12-24T23:47:53.421000+03:00",
+                "ProvisionedThroughput": {
+                    "NumberOfDecreasesToday": 0,
+                    "ReadCapacityUnits": 0,
+                    "WriteCapacityUnits": 0
+                },
+                "TableSizeBytes": 0,
+                "ItemCount": 0,
+                "TableArn": "arn:aws:dynamodb:us-east-1:000000000000:table/ms-test-ddb-1798145272",
+                "TableId": "161d5b04-7638-4b12-8e94-499c884931ed",
+                "BillingModeSummary": {
+                    "BillingMode": "PAY_PER_REQUEST",
+                    "LastUpdateToPayPerRequestDateTime": "2026-12-24T23:47:53.421000+03:00"
+                },
+                "DeletionProtectionEnabled": false,
+                "WarmThroughput": {
+                    "ReadUnitsPerSecond": 12000,
+                    "WriteUnitsPerSecond": 4000,
+                    "Status": "ACTIVE"
+                }
+            }
+        }
+
+DESCRIBE table
+  PASS  describe-table
+        {
+            "Name": "ms-test-ddb-1798145272",
+            "Status": "ACTIVE",
+            "Keys": [
+                {
+                    "AttributeName": "id",
+                    "KeyType": "HASH"
+                }
+            ]
+        }
+
+PUT item
+  PASS  put-item
+        
+
+GET item
+  PASS  get-item
+        {
+            "Item": {
+                "name": {
+                    "S": "Widget"
+                },
+                "id": {
+                    "S": "item-1"
+                },
+                "count": {
+                    "N": "1"
+                }
+            }
+        }
+
+UPDATE item (set count=5)
+  PASS  update-item
+        {
+            "Attributes": {
+                "name": {
+                    "S": "Widget"
+                },
+                "id": {
+                    "S": "item-1"
+                },
+                "count": {
+                    "N": "5"
+                }
+            }
+        }
+
+GET item after update
+  PASS  get-item after update
+        {
+            "Item": {
+                "name": {
+                    "S": "Widget"
+                },
+                "id": {
+                    "S": "item-1"
+                },
+                "count": {
+                    "N": "5"
+                }
+            }
+        }
+
+SCAN
+  PASS  scan
+        item-1
+
+DELETE item
+  PASS  delete-item
+        
+
+DELETE table
+  PASS  delete-table
+        {
+            "TableDescription": {
+                "AttributeDefinitions": [
+                    {
+                        "AttributeName": "id",
+                        "AttributeType": "S"
+                    }
+                ],
+                "TableName": "ms-test-ddb-1798145272",
+                "KeySchema": [
+                    {
+                        "AttributeName": "id",
+                        "KeyType": "HASH"
+                    }
+                ],
+                "TableStatus": "DELETING",
+                "CreationDateTime": "2026-12-24T23:47:53.421000+03:00",
+                "ProvisionedThroughput": {
+                    "NumberOfDecreasesToday": 0,
+                    "ReadCapacityUnits": 0,
+                    "WriteCapacityUnits": 0
+                },
+                "TableSizeBytes": 0,
+                "ItemCount": 0,
+                "TableArn": "arn:aws:dynamodb:us-east-1:000000000000:table/ms-test-ddb-1798145272",
+                "TableId": "161d5b04-7638-4b12-8e94-499c884931ed",
+                "BillingModeSummary": {
+                    "BillingMode": "PAY_PER_REQUEST",
+                    "LastUpdateToPayPerRequestDateTime": "2026-12-24T23:47:53.421000+03:00"
+                },
+                "DeletionProtectionEnabled": false,
+                "WarmThroughput": {
+                    "ReadUnitsPerSecond": 12000,
+                    "WriteUnitsPerSecond": 4000,
+                    "Status": "ACTIVE"
+                }
+            }
+        }
+
+=== done ===
