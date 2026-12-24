@@ -1,0 +1,58 @@
+=== S3 capability probe ===
+bucket: ms-test-s3-1798144537
+
+CREATE bucket
+  PASS  create-bucket
+        {
+            "Location": "/ms-test-s3-1798144537",
+            "BucketArn": "arn:aws:s3:::ms-test-s3-1798144537"
+        }
+
+LIST buckets
+  PASS  list-buckets
+        ms-test-s3-1798144537
+
+HEAD bucket
+  PASS  head-bucket
+        {
+            "BucketArn": "arn:aws:s3:::ms-test-s3-1798144537",
+            "BucketRegion": "us-east-1",
+            "AccessPointAlias": false
+        }
+
+PUT object
+  PASS  put-object
+        {
+            "ETag": "\"a7738775ce83c8de5c72dcf70cc9755b\"",
+            "ChecksumCRC64NVME": "8jsGMIyjn+Y=",
+            "ChecksumType": "FULL_OBJECT",
+            "ServerSideEncryption": "AES256"
+        }
+
+LIST objects
+  PASS  list-objects-v2
+        hello.txt
+
+GET object
+  PASS  get-object
+        {
+            "AcceptRanges": "bytes",
+            "LastModified": "2026-12-24T20:35:43+00:00",
+            "ContentLength": 20,
+            "ETag": "\"a7738775ce83c8de5c72dcf70cc9755b\"",
+            "ChecksumCRC64NVME": "8jsGMIyjn+Y=",
+            "ChecksumType": "FULL_OBJECT",
+            "ContentType": "binary/octet-stream",
+            "ServerSideEncryption": "AES256",
+            "Metadata": {}
+        }
+
+DELETE object
+  PASS  delete-object
+        
+
+DELETE bucket
+  PASS  delete-bucket
+        
+
+=== done ===
