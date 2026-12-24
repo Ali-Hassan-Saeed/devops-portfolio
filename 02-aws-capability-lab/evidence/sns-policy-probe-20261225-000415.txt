@@ -1,0 +1,30 @@
+=== SNS→SQS with explicit queue policy ===
+topic: ms-test-sns-1798146255
+queue: ms-test-sns-sub-1798146255
+
+SET queue policy (allow SNS from this topic to send)
+./scripts/probe-sns-policy.sh: line 33: jq: command not found
+./scripts/probe-sns-policy.sh: line 33: jq: command not found
+  FAIL  set-queue-attributes(Policy)
+        
+        aws: [ERROR]: An error occurred (ParamValidation): Error parsing parameter '--attributes': Expected: '=', received: 'EOF' for input:
+         
+        ^
+
+SUBSCRIBE
+  SubscriptionArn: arn:aws:sns:us-east-1:000000000000:ms-test-sns-1798146255:6a1ee884-1f63-4fec-a6da-4bad40c957e1
+
+PUBLISH
+  PASS  publish
+        {
+            "MessageId": "6620874e-3a07-48dc-a5c8-526dd01b8a7e"
+        }
+
+RECEIVE from queue
+  
+  FAIL  still no delivery even with queue policy
+
+CLEANUP
+  cleaned up
+
+=== done ===

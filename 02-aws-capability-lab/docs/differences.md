@@ -39,3 +39,22 @@ Only differences actually observed during probes are recorded here.
 - Not yet probed: FIFO queues, visibility timeout, dead-letter queues, message attributes,
   batch operations (send-message-batch / receive-message with >1), purge-queue, tags.
   Probe before relying on them.
+
+
+
+## SNS
+
+- **Queue policy is required for SNS→SQS delivery.** The emulator enforces the same
+  requirement as real AWS: without a queue policy granting `sqs:SendMessage` to
+  `sns.amazonaws.com` with `aws:SourceArn` matching the topic, publish succeeds
+  but no message is delivered to the queue. This is not a difference — it matches
+  real AWS behaviour. It does mean Project 07 will need a queue policy defined.
+- **Delivery message format.** Subscribers receive the SNS JSON envelope
+  (`Type: Notification`, `Message`, `TopicArn`, `Signature`, ...), not the raw message
+  body — matching real AWS default (without raw message delivery enabled).
+- **`SigningCertURL` and `UnsubscribeURL` point at the emulator host**
+  (`https://127.0.0.1:9297/...`) rather than `sns.<region>.amazonaws.com`.
+  Subscribers that validate those URLs against real AWS domains will reject
+  the emulator's messages.
+- Not yet probed: FIFO topics, message filtering, raw message delivery,
+  HTTP/HTTPS/email/lambda subscribers, message attributes.

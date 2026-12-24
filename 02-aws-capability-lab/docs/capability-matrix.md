@@ -44,3 +44,20 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported · — not tested
 | receive-message | ✅ | sqs-probe-20261224-235555 | immediate delivery, no long-poll wait |
 | delete-message | ✅ | sqs-probe-20261224-235555 | receipt handle from receive works |
 | delete-queue | ✅ | sqs-probe-20261224-235555 | |
+
+
+
+## SNS
+
+| Operation | Emulator | Evidence | Notes |
+|---|---|---|---|
+| create-topic | ✅ | sns-probe-20261224-235713 | returns TopicArn |
+| list-topics | ✅ | sns-probe-20261224-235713 | |
+| get-topic-attributes | ✅ | sns-probe-20261224-235713 | |
+| subscribe (sqs) | ✅ | sns-probe-20261224-235713 | returns real SubscriptionArn (not PendingConfirmation) |
+| list-subscriptions-by-topic | ✅ | sns-probe-20261224-235713 | |
+| publish | ✅ | sns-probe-20261224-235713 | |
+| unsubscribe | ✅ | sns-probe-20261224-235713 | |
+| delete-topic | ✅ | sns-probe-20261224-235713 | |
+| subscribe + publish → SQS delivery (no policy) | ❌ | sns-probe-20261224-235713 | message not delivered — policy required |
+| subscribe + publish → SQS delivery (with queue policy) | ✅ | sns-policy-probe-20261224-235945 | message arrives as SNS JSON envelope |

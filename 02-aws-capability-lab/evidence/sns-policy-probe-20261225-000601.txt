@@ -1,0 +1,34 @@
+=== SNS→SQS with explicit queue policy ===
+topic: ms-test-sns-1798146361
+queue: ms-test-sns-sub-1798146361
+
+SET queue policy (allow SNS from this topic to send)
+  PASS  set-queue-attributes(Policy)
+        
+
+SUBSCRIBE
+  SubscriptionArn: arn:aws:sns:us-east-1:000000000000:ms-test-sns-1798146361:00c692b2-8a44-4ecf-baa7-739c743fa05b
+
+PUBLISH
+  PASS  publish
+        {
+            "MessageId": "138fab69-7bcb-4766-8cf8-c0b1dbb02f6c"
+        }
+
+RECEIVE from queue
+  {
+    "Messages": [
+        {
+            "MessageId": "a0a6f9ac-f5c4-4593-ae31-5ea17d4302e0",
+            "ReceiptHandle": "ZTQ4YTU5NzctMzliNy00ZGE5LWFlZDItZjAwYTYwYmZkNmRlIGNmZmRiMzhiLTAwMzctNGYyNS1hNTk3LWQyNWY5OTQwZGMxOSBhcm46YXdzOnNxczp1cy1lYXN0LTE6MDAwMDAwMDAwMDAwOm1zLXRlc3Qtc25zLXN1Yi0xNzk4MTQ2MzYx",
+            "MD5OfBody": "44d44d8122dabcf0ab09710d7be48099",
+            "Body": "{\n  \"Type\" : \"Notification\",\n  \"MessageId\" : \"138fab69-7bcb-4766-8cf8-c0b1dbb02f6c\",\n  \"TopicArn\" : \"arn:aws:sns:us-east-1:000000000000:ms-test-sns-1798146361\",\n  \"Message\" : \"with policy at 1798146368\",\n  \"Timestamp\" : \"2026-12-24T21:06:09.840Z\",\n  \"SignatureVersion\" : \"1\",\n  \"Signature\" : \"qm9OcAUlgkdfZriFh6N62FbIo3ocI73dkDbQT7NUPI5/rsSkYQcxNsCmgkKgo6JUt8gumGgMmusjYZw9o0n9L0PnxdVXMGTloOmPackyG72t9HxeL5AdwCwe5vp1MDnq5zdJpInsCtzI2/0Mvqfb9x94ay7axZJBfgKETHIxj4szIMjh5TmLUA9ZjGEGNXeWXJPxIKeFYdBmCOBOIlMWElLB+td9h/IpAvrIxbIPvjb1vsDPxRo/4RAsRUtKqHU4b0x7zUw5aM2WqAO+ENIVYG46Z9Krv7dF6C8p5Dv5GRnrS4uJ8SJYWOBsvZiR34tnI6HBl6Lr8zZ0QBAYaM21sw==\",\n  \"SigningCertURL\" : \"https://127.0.0.1:9297/SimpleNotificationService-ea3059d6e7fcf3ae9ea65b9c5cf55c40.pem\",\n  \"UnsubscribeURL\" : \"https://127.0.0.1:9297/?Action=Unsubscribe&SubscriptionArn=arn:aws:sns:us-east-1:000000000000:ms-test-sns-1798146361:00c692b2-8a44-4ecf-baa7-739c743fa05b\"\n}"
+        }
+    ]
+}
+  PASS  SNS→SQS delivery WITH queue policy
+
+CLEANUP
+  cleaned up
+
+=== done ===
