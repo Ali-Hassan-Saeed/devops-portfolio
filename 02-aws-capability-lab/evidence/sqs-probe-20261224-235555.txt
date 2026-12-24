@@ -1,0 +1,49 @@
+=== SQS capability probe ===
+queue: ms-test-sqs-1798145755
+
+CREATE queue
+  PASS  create-queue
+        {
+            "QueueUrl": "https://127.0.0.1:9297/000000000000/ms-test-sqs-1798145755"
+        }
+
+GET queue URL
+  URL: https://127.0.0.1:9297/000000000000/ms-test-sqs-1798145755
+
+GET queue attributes
+  PASS  get-queue-attributes
+        {
+            "Attributes": {
+                "ApproximateNumberOfMessages": "0"
+            }
+        }
+
+SEND message
+  PASS  send-message
+        {
+            "MD5OfMessageBody": "e2636118ad99ab56643dfcf845de7b03",
+            "MessageId": "9a66bbbd-a0f3-4bce-8e37-c19d296f1f58"
+        }
+
+RECEIVE message
+{
+    "Messages": [
+        {
+            "MessageId": "9a66bbbd-a0f3-4bce-8e37-c19d296f1f58",
+            "ReceiptHandle": "MGM3YjA0MzgtNzY0MC00NGUxLTkzYjMtNGVlMjBlNDhmYjk0IDNiNjg5N2ZmLTliZTAtNDg0Ny1hMTVkLTQ2ZmQzNzg3ZDAzMCBhcm46YXdzOnNxczp1cy1lYXN0LTE6MDAwMDAwMDAwMDAwOm1zLXRlc3Qtc3FzLTE3OTgxNDU3NTU=",
+            "MD5OfBody": "e2636118ad99ab56643dfcf845de7b03",
+            "Body": "hello from emulator 1798145759"
+        }
+    ]
+}
+  ReceiptHandle: MGM3YjA0MzgtNzY0MC00NGUxLTkzYjMtNGVlMjBlNDhmYjk0IDNiNjg5N2ZmLTliZTAtNDg0Ny1hMTVkLTQ2ZmQzNzg3ZDAzMCBhcm46YXdzOnNxczp1cy1lYXN0LTE6MDAwMDAwMDAwMDAwOm1zLXRlc3Qtc3FzLTE3OTgxNDU3NTU=
+
+DELETE message
+  PASS  delete-message
+        
+
+DELETE queue
+  PASS  delete-queue
+        
+
+=== done ===

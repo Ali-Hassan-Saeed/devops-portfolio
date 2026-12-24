@@ -31,3 +31,16 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported · — not tested
 | scan | ✅ | dynamodb-probe-20261224-234752 | |
 | delete-item | ✅ | dynamodb-probe-20261224-234752 | |
 | delete-table | ✅ | dynamodb-probe-20261224-234752 | TableStatus=DELETING |
+
+
+## SQS
+
+| Operation | Emulator | Evidence | Notes |
+|---|---|---|---|
+| create-queue | ✅ | sqs-probe-20261224-235555 | returns QueueUrl on emulator host |
+| get-queue-url | ✅ | sqs-probe-20261224-235555 | |
+| get-queue-attributes | ✅ | sqs-probe-20261224-235555 | ApproximateNumberOfMessages reported |
+| send-message | ✅ | sqs-probe-20261224-235555 | MD5OfMessageBody returned |
+| receive-message | ✅ | sqs-probe-20261224-235555 | immediate delivery, no long-poll wait |
+| delete-message | ✅ | sqs-probe-20261224-235555 | receipt handle from receive works |
+| delete-queue | ✅ | sqs-probe-20261224-235555 | |
