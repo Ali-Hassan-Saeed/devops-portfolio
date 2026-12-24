@@ -1,0 +1,525 @@
+=== Project 02 — all probes (20261225-003222) ===
+
+###########################################################
+## probe-s3.sh
+###########################################################
+=== S3 capability probe ===
+bucket: ms-test-s3-1798147942
+
+CREATE bucket
+  PASS  create-bucket
+        {
+            "Location": "/ms-test-s3-1798147942",
+            "BucketArn": "arn:aws:s3:::ms-test-s3-1798147942"
+        }
+
+LIST buckets
+  PASS  list-buckets
+        ms-test-s3-1798147942
+
+HEAD bucket
+  PASS  head-bucket
+        {
+            "BucketArn": "arn:aws:s3:::ms-test-s3-1798147942",
+            "BucketRegion": "us-east-1",
+            "AccessPointAlias": false
+        }
+
+PUT object
+  PASS  put-object
+        {
+            "ETag": "\"a7738775ce83c8de5c72dcf70cc9755b\"",
+            "ChecksumCRC64NVME": "8jsGMIyjn+Y=",
+            "ChecksumType": "FULL_OBJECT",
+            "ServerSideEncryption": "AES256"
+        }
+
+LIST objects
+  PASS  list-objects-v2
+        hello.txt
+
+GET object
+  PASS  get-object
+        {
+            "AcceptRanges": "bytes",
+            "LastModified": "2026-12-24T21:32:28+00:00",
+            "ContentLength": 20,
+            "ETag": "\"a7738775ce83c8de5c72dcf70cc9755b\"",
+            "ChecksumCRC64NVME": "8jsGMIyjn+Y=",
+            "ChecksumType": "FULL_OBJECT",
+            "ContentType": "binary/octet-stream",
+            "ServerSideEncryption": "AES256",
+            "Metadata": {}
+        }
+
+DELETE object
+  PASS  delete-object
+        
+
+DELETE bucket
+  PASS  delete-bucket
+        
+
+=== done ===
+
+###########################################################
+## probe-dynamodb.sh
+###########################################################
+=== DynamoDB capability probe ===
+table: ms-test-ddb-1798147955
+
+CREATE table
+  PASS  create-table
+        {
+            "TableDescription": {
+                "AttributeDefinitions": [
+                    {
+                        "AttributeName": "id",
+                        "AttributeType": "S"
+                    }
+                ],
+                "TableName": "ms-test-ddb-1798147955",
+                "KeySchema": [
+                    {
+                        "AttributeName": "id",
+                        "KeyType": "HASH"
+                    }
+                ],
+                "TableStatus": "CREATING",
+                "CreationDateTime": "2026-12-25T00:32:36.979000+03:00",
+                "ProvisionedThroughput": {
+                    "NumberOfDecreasesToday": 0,
+                    "ReadCapacityUnits": 0,
+                    "WriteCapacityUnits": 0
+                },
+                "TableSizeBytes": 0,
+                "ItemCount": 0,
+                "TableArn": "arn:aws:dynamodb:us-east-1:000000000000:table/ms-test-ddb-1798147955",
+                "TableId": "41135c99-de10-4bca-bdb7-0f41fdcb26ca",
+                "BillingModeSummary": {
+                    "BillingMode": "PAY_PER_REQUEST",
+                    "LastUpdateToPayPerRequestDateTime": "2026-12-25T00:32:36.979000+03:00"
+                },
+                "DeletionProtectionEnabled": false,
+                "WarmThroughput": {
+                    "ReadUnitsPerSecond": 12000,
+                    "WriteUnitsPerSecond": 4000,
+                    "Status": "ACTIVE"
+                }
+            }
+        }
+
+DESCRIBE table
+  PASS  describe-table
+        {
+            "Name": "ms-test-ddb-1798147955",
+            "Status": "ACTIVE",
+            "Keys": [
+                {
+                    "AttributeName": "id",
+                    "KeyType": "HASH"
+                }
+            ]
+        }
+
+PUT item
+  PASS  put-item
+        
+
+GET item
+  PASS  get-item
+        {
+            "Item": {
+                "count": {
+                    "N": "1"
+                },
+                "id": {
+                    "S": "item-1"
+                },
+                "name": {
+                    "S": "Widget"
+                }
+            }
+        }
+
+UPDATE item (set count=5)
+  PASS  update-item
+        {
+            "Attributes": {
+                "id": {
+                    "S": "item-1"
+                },
+                "name": {
+                    "S": "Widget"
+                },
+                "count": {
+                    "N": "5"
+                }
+            }
+        }
+
+GET item after update
+  PASS  get-item after update
+        {
+            "Item": {
+                "id": {
+                    "S": "item-1"
+                },
+                "name": {
+                    "S": "Widget"
+                },
+                "count": {
+                    "N": "5"
+                }
+            }
+        }
+
+SCAN
+  PASS  scan
+        item-1
+
+DELETE item
+  PASS  delete-item
+        
+
+DELETE table
+  PASS  delete-table
+        {
+            "TableDescription": {
+                "AttributeDefinitions": [
+                    {
+                        "AttributeName": "id",
+                        "AttributeType": "S"
+                    }
+                ],
+                "TableName": "ms-test-ddb-1798147955",
+                "KeySchema": [
+                    {
+                        "AttributeName": "id",
+                        "KeyType": "HASH"
+                    }
+                ],
+                "TableStatus": "DELETING",
+                "CreationDateTime": "2026-12-25T00:32:36.979000+03:00",
+                "ProvisionedThroughput": {
+                    "NumberOfDecreasesToday": 0,
+                    "ReadCapacityUnits": 0,
+                    "WriteCapacityUnits": 0
+                },
+                "TableSizeBytes": 0,
+                "ItemCount": 0,
+                "TableArn": "arn:aws:dynamodb:us-east-1:000000000000:table/ms-test-ddb-1798147955",
+                "TableId": "41135c99-de10-4bca-bdb7-0f41fdcb26ca",
+                "BillingModeSummary": {
+                    "BillingMode": "PAY_PER_REQUEST",
+                    "LastUpdateToPayPerRequestDateTime": "2026-12-25T00:32:36.979000+03:00"
+                },
+                "DeletionProtectionEnabled": false,
+                "WarmThroughput": {
+                    "ReadUnitsPerSecond": 12000,
+                    "WriteUnitsPerSecond": 4000,
+                    "Status": "ACTIVE"
+                }
+            }
+        }
+
+=== done ===
+
+###########################################################
+## probe-sqs.sh
+###########################################################
+=== SQS capability probe ===
+queue: ms-test-sqs-1798147970
+
+CREATE queue
+  PASS  create-queue
+        {
+            "QueueUrl": "https://127.0.0.1:9297/000000000000/ms-test-sqs-1798147970"
+        }
+
+GET queue URL
+  URL: https://127.0.0.1:9297/000000000000/ms-test-sqs-1798147970
+
+GET queue attributes
+  PASS  get-queue-attributes
+        {
+            "Attributes": {
+                "ApproximateNumberOfMessages": "0"
+            }
+        }
+
+SEND message
+  PASS  send-message
+        {
+            "MD5OfMessageBody": "dd2de49533f263ae02184c51f92e29f0",
+            "MessageId": "5dfdbf19-8e8b-4c96-9969-60663031b93a"
+        }
+
+RECEIVE message
+{
+    "Messages": [
+        {
+            "MessageId": "5dfdbf19-8e8b-4c96-9969-60663031b93a",
+            "ReceiptHandle": "NzJjYjgxYmQtNWQwOC00NmU1LTllOWItYjUxZGY3OGZlODcwIGQyZWFlMWI0LTAxZWYtNDE4ZS04NTA4LTgxOTc4YzdiMzA3MCBhcm46YXdzOnNxczp1cy1lYXN0LTE6MDAwMDAwMDAwMDAwOm1zLXRlc3Qtc3FzLTE3OTgxNDc5NzA=",
+            "MD5OfBody": "dd2de49533f263ae02184c51f92e29f0",
+            "Body": "hello from emulator 1798147975"
+        }
+    ]
+}
+  ReceiptHandle: NzJjYjgxYmQtNWQwOC00NmU1LTllOWItYjUxZGY3OGZlODcwIGQyZWFlMWI0LTAxZWYtNDE4ZS04NTA4LTgxOTc4YzdiMzA3MCBhcm46YXdzOnNxczp1cy1lYXN0LTE6MDAwMDAwMDAwMDAwOm1zLXRlc3Qtc3FzLTE3OTgxNDc5NzA=
+
+DELETE message
+  PASS  delete-message
+        
+
+DELETE queue
+  PASS  delete-queue
+        
+
+=== done ===
+
+###########################################################
+## probe-sns.sh
+###########################################################
+=== SNS capability probe ===
+topic: ms-test-sns-1798147980
+sub queue: ms-test-sns-sub-1798147980
+
+CREATE topic
+  PASS  create-topic
+        arn:aws:sns:us-east-1:000000000000:ms-test-sns-1798147980
+
+LIST topics
+  PASS  list-topics
+        arn:aws:sns:us-east-1:000000000000:ms-test-sns-1798147980
+
+GET topic attributes
+  PASS  get-topic-attributes
+        {
+            "DisplayName": "",
+            "TopicArn": "arn:aws:sns:us-east-1:000000000000:ms-test-sns-1798147980"
+        }
+
+CREATE SQS queue for subscription
+  queue URL: https://127.0.0.1:9297/000000000000/ms-test-sns-sub-1798147980
+  queue ARN: arn:aws:sqs:us-east-1:000000000000:ms-test-sns-sub-1798147980
+
+SUBSCRIBE queue (sqs protocol) — no explicit queue policy
+  PASS  subscribe
+        SubscriptionArn: arn:aws:sns:us-east-1:000000000000:ms-test-sns-1798147980:4ff9fe26-4556-4cfa-97c1-4e9d275c2734
+
+LIST subscriptions by topic
+  PASS  list-subscriptions-by-topic
+        sqs
+
+PUBLISH message
+  PASS  publish
+        {
+            "MessageId": "13e2ac34-444f-4628-92aa-eae243f05d2a"
+        }
+
+RECEIVE from subscribed SQS queue
+  
+  FAIL  SNS→SQS delivery (no message arrived in queue)
+
+UNSUBSCRIBE
+  PASS  unsubscribe
+        
+
+DELETE queue
+  PASS  delete-queue
+        
+
+DELETE topic
+  PASS  delete-topic
+        
+
+=== done ===
+
+###########################################################
+## probe-sns-policy.sh
+###########################################################
+=== SNS→SQS with explicit queue policy ===
+topic: ms-test-sns-1798147994
+queue: ms-test-sns-sub-1798147994
+
+SET queue policy (allow SNS from this topic to send)
+  PASS  set-queue-attributes(Policy)
+        
+
+SUBSCRIBE
+  SubscriptionArn: arn:aws:sns:us-east-1:000000000000:ms-test-sns-1798147994:9264ded2-ef5b-49d8-935d-7be462f5200d
+
+PUBLISH
+  PASS  publish
+        {
+            "MessageId": "3ac5ffa1-6030-4b18-a7db-1abfa78ba795"
+        }
+
+RECEIVE from queue
+  {
+    "Messages": [
+        {
+            "MessageId": "48069af7-a886-49eb-9c36-982832112104",
+            "ReceiptHandle": "ZTgwOWExM2YtMmYxMy00YTYwLWI0MjctMGJiYWI4YjBiOWFmIGFkZWY0OTkzLTg0ZGQtNGNmYS04NWFiLTc4ZmJlNzFlZTZhOCBhcm46YXdzOnNxczp1cy1lYXN0LTE6MDAwMDAwMDAwMDAwOm1zLXRlc3Qtc25zLXN1Yi0xNzk4MTQ3OTk0",
+            "MD5OfBody": "913251d264b3f6b4fb8d512b7373643e",
+            "Body": "{\n  \"Type\" : \"Notification\",\n  \"MessageId\" : \"3ac5ffa1-6030-4b18-a7db-1abfa78ba795\",\n  \"TopicArn\" : \"arn:aws:sns:us-east-1:000000000000:ms-test-sns-1798147994\",\n  \"Message\" : \"with policy at 1798147998\",\n  \"Timestamp\" : \"2026-12-24T21:33:19.174Z\",\n  \"SignatureVersion\" : \"1\",\n  \"Signature\" : \"eKZHoOQ1HNE/sNk+yD0tp4rEhjVE7OqXFoVK4rY8ZwtJsXK9FEPX+vxgdPW8HJNsPJgiu5heI/DS1D0RKN9x7vUImu/1eL6CeNtgV4mM5o9P0xaQ3/owPpPU1799dROQCiAzTgTjl9AvmFfS2QnXg8an3OrGSEcTftf6/U34XxcYJIKHJXuQ3w3ZhSxXCk90I8tua2PCvPcvpqqZ2+k9ScdfwBb38ve+XR+FlM7zPtmAkcsmu56k5ZwCYOYOAsSFBSatJ+LkDg0JRqV7634a1rXgUWySTqYzqYmFhNjP0gV04PKI1pPPcTnaFv8FLZB1t/Cn7UqkE0/32TANCjAX0Q==\",\n  \"SigningCertURL\" : \"https://127.0.0.1:9297/SimpleNotificationService-ea3059d6e7fcf3ae9ea65b9c5cf55c40.pem\",\n  \"UnsubscribeURL\" : \"https://127.0.0.1:9297/?Action=Unsubscribe&SubscriptionArn=arn:aws:sns:us-east-1:000000000000:ms-test-sns-1798147994:9264ded2-ef5b-49d8-935d-7be462f5200d\"\n}"
+        }
+    ]
+}
+  PASS  SNS→SQS delivery WITH queue policy
+
+CLEANUP
+  cleaned up
+
+=== done ===
+
+###########################################################
+## probe-iam.sh
+###########################################################
+=== IAM capability probe ===
+user: ms-test-iam-user-1798148005
+role: ms-test-iam-role-1798148005
+
+CREATE user
+  PASS  create-user
+        {
+            "User": {
+                "Path": "/",
+                "UserName": "ms-test-iam-user-1798148005",
+                "UserId": "AIDAOWVOJOY3VBWOJCSHY",
+                "Arn": "arn:aws:iam::000000000000:user/ms-test-iam-user-1798148005",
+                "CreateDate": "2026-12-24T21:33:26.391000+00:00",
+                "Tags": []
+            }
+        }
+
+GET user
+  PASS  get-user
+        {
+            "Name": "ms-test-iam-user-1798148005",
+            "Arn": "arn:aws:iam::000000000000:user/ms-test-iam-user-1798148005"
+        }
+
+LIST users (filter)
+  PASS  list-users
+        ms-test-iam-user-1798148005
+
+CREATE role (trust policy: allow account to assume)
+  PASS  create-role
+        arn:aws:iam::000000000000:role/ms-test-iam-role-1798148005
+
+GET role
+  PASS  get-role
+        {
+            "Name": "ms-test-iam-role-1798148005",
+            "Arn": "arn:aws:iam::000000000000:role/ms-test-iam-role-1798148005"
+        }
+
+ATTACH managed policy
+  PASS  attach-role-policy
+        
+
+LIST attached policies
+  PASS  list-attached-role-policies
+        {
+            "AttachedPolicies": [
+                {
+                    "PolicyName": "AmazonS3ReadOnlyAccess",
+                    "PolicyArn": "arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess"
+                }
+            ]
+        }
+
+DETACH policy
+  PASS  detach-role-policy
+        
+
+DELETE role
+  PASS  delete-role
+        
+
+DELETE user
+  PASS  delete-user
+        
+
+=== done ===
+
+###########################################################
+## probe-sts.sh
+###########################################################
+=== STS capability probe ===
+
+GET caller identity (current credentials)
+  PASS  get-caller-identity
+        {
+            "UserId": "AIDAH5I7GEMO7ADXNFAZU",
+            "Account": "000000000000",
+            "Arn": "arn:aws:iam::000000000000:user/emulator"
+        }
+
+CREATE a role to assume
+  role created: arn:aws:iam::000000000000:role/ms-test-sts-role-1798148012
+
+ASSUME role
+  PASS  assume-role
+{
+  "AccessKeyId": "EMULATORASSEKU74JU6W",
+  "Expiration": "2026-12-24T22:33:34+00:00"
+}
+
+CLEANUP
+  role deleted
+
+=== done ===
+
+###########################################################
+## probe-ecr.sh
+###########################################################
+=== ECR capability probe ===
+repo: ms-test-ecr-1798148015
+
+CREATE repository
+  PASS  create-repository
+        127.0.0.1:37379/ms-test-ecr-1798148015
+
+DESCRIBE repositories
+  PASS  describe-repositories
+        [
+            {
+                "Name": "ms-test-ecr-1798148015",
+                "Uri": "127.0.0.1:37379/ms-test-ecr-1798148015"
+            }
+        ]
+
+GET login password
+  PASS  get-login-password (length: 712)
+
+LIST images
+  PASS  list-images
+        {
+            "imageIds": []
+        }
+
+DELETE repository (force)
+  PASS  delete-repository
+        {
+            "repository": {
+                "repositoryArn": "arn:aws:ecr:us-east-1:000000000000:repository/ms-test-ecr-1798148015",
+                "registryId": "000000000000",
+                "repositoryName": "ms-test-ecr-1798148015",
+                "repositoryUri": "127.0.0.1:37379/ms-test-ecr-1798148015",
+                "createdAt": "2026-12-25T00:33:36.241000+03:00",
+                "imageTagMutability": "MUTABLE",
+                "imageScanningConfiguration": {
+                    "scanOnPush": false
+                },
+                "encryptionConfiguration": {
+                    "encryptionType": "AES256"
+                }
+            }
+        }
+
+=== done ===
+
+=== done ===

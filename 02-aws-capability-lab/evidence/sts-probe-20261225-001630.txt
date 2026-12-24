@@ -1,0 +1,24 @@
+=== STS capability probe ===
+
+GET caller identity (current credentials)
+  PASS  get-caller-identity
+        {
+            "UserId": "AIDAH5I7GEMO7ADXNFAZU",
+            "Account": "000000000000",
+            "Arn": "arn:aws:iam::000000000000:user/emulator"
+        }
+
+CREATE a role to assume
+  role created: arn:aws:iam::000000000000:role/ms-test-sts-role-1798146990
+
+ASSUME role
+  PASS  assume-role
+{
+  "AccessKeyId": "EMULATORASBUDKGOYBOR",
+  "Expiration": "2026-12-24T22:16:34+00:00"
+}
+
+CLEANUP
+  role deleted
+
+=== done ===

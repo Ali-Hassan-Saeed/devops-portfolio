@@ -1,0 +1,45 @@
+=== ECR capability probe ===
+repo: ms-test-ecr-1798147448
+
+CREATE repository
+  PASS  create-repository
+        127.0.0.1:37379/ms-test-ecr-1798147448
+
+DESCRIBE repositories
+  PASS  describe-repositories
+        [
+            {
+                "Name": "ms-test-ecr-1798147448",
+                "Uri": "127.0.0.1:37379/ms-test-ecr-1798147448"
+            }
+        ]
+
+GET login password
+  PASS  get-login-password (length: 712)
+
+LIST images
+  PASS  list-images
+        {
+            "imageIds": []
+        }
+
+DELETE repository (force)
+  PASS  delete-repository
+        {
+            "repository": {
+                "repositoryArn": "arn:aws:ecr:us-east-1:000000000000:repository/ms-test-ecr-1798147448",
+                "registryId": "000000000000",
+                "repositoryName": "ms-test-ecr-1798147448",
+                "repositoryUri": "127.0.0.1:37379/ms-test-ecr-1798147448",
+                "createdAt": "2026-12-25T00:24:09.743000+03:00",
+                "imageTagMutability": "MUTABLE",
+                "imageScanningConfiguration": {
+                    "scanOnPush": false
+                },
+                "encryptionConfiguration": {
+                    "encryptionType": "AES256"
+                }
+            }
+        }
+
+=== done ===

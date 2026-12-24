@@ -58,3 +58,39 @@ Only differences actually observed during probes are recorded here.
   the emulator's messages.
 - Not yet probed: FIFO topics, message filtering, raw message delivery,
   HTTP/HTTPS/email/lambda subscribers, message attributes.
+
+
+## IAM
+
+- **Synthetic account.** All ARNs use account `000000000000`. UserIds are randomly
+  generated (`AIDA...`) and are not reproducible across runs. Real AWS has your
+  real 12-digit account id and stable UserIds.
+- AWS-managed policy ARNs (e.g. `arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess`)
+  are present and attachable. No difference observed in this respect.
+- Not probed: inline policies, user access keys, groups, instance profiles,
+  `AssumeRoleWithWebIdentity` (IRSA), policy simulator.
+
+## STS
+
+- **Caller identity ARN** is `arn:aws:iam::000000000000:user/emulator` — the synthetic
+  emulator user. Real AWS returns the identity of the credentials actually in use
+  (user, assumed role, instance profile, etc.).
+- **`assume-role` returns usable temporary credentials** (`EMULATOR...` access key)
+  with an expiry. Confirms role assumption works; `AssumeRoleWithWebIdentity` (used
+  by IRSA in Project 04b) was not probed.
+
+## ECR
+
+- **Registry host is the emulator host:port** (`127.0.0.1:<port>/<repo>`), not
+  `<account>.dkr.ecr.<region>.amazonaws.com/<repo>`. Code that hardcodes the real
+  registry host or parses the region out of the URI will break against the emulator.
+- **`get-login-password` returned a token**; not tested whether the token actually
+  works for `docker login` + `docker push` against the emulator registry.
+- Registry uses `AES256` encryption and `MUTABLE` tag mutability — real AWS defaults.
+- Not probed: image push/pull, layer upload, image scanning, lifecycle policies, cross-region replication.
+
+## Out of scope (not probed in Project 02)
+
+- **EC2, EBS, EFS, RDS, EKS** are not probed by design. EC2/EBS/EKS capability will be
+  discovered naturally when Terraform applies in Projects 03 and 04b (EKS in Project 04b
+  uses real AWS anyway, not the emulator). EFS and RDS are not used by this roadmap.

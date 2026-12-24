@@ -1,0 +1,67 @@
+=== IAM capability probe ===
+user: ms-test-iam-user-1798146765
+role: ms-test-iam-role-1798146765
+
+CREATE user
+  PASS  create-user
+        {
+            "User": {
+                "Path": "/",
+                "UserName": "ms-test-iam-user-1798146765",
+                "UserId": "AIDABGXEQES5NRCCJJWAN",
+                "Arn": "arn:aws:iam::000000000000:user/ms-test-iam-user-1798146765",
+                "CreateDate": "2026-12-24T21:12:46.978000+00:00",
+                "Tags": []
+            }
+        }
+
+GET user
+  PASS  get-user
+        {
+            "Name": "ms-test-iam-user-1798146765",
+            "Arn": "arn:aws:iam::000000000000:user/ms-test-iam-user-1798146765"
+        }
+
+LIST users (filter)
+  PASS  list-users
+        ms-test-iam-user-1798146765
+
+CREATE role (trust policy: allow account to assume)
+  PASS  create-role
+        arn:aws:iam::000000000000:role/ms-test-iam-role-1798146765
+
+GET role
+  PASS  get-role
+        {
+            "Name": "ms-test-iam-role-1798146765",
+            "Arn": "arn:aws:iam::000000000000:role/ms-test-iam-role-1798146765"
+        }
+
+ATTACH managed policy
+  PASS  attach-role-policy
+        
+
+LIST attached policies
+  PASS  list-attached-role-policies
+        {
+            "AttachedPolicies": [
+                {
+                    "PolicyName": "AmazonS3ReadOnlyAccess",
+                    "PolicyArn": "arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess"
+                }
+            ]
+        }
+
+DETACH policy
+  PASS  detach-role-policy
+        
+
+DELETE role
+  PASS  delete-role
+        
+
+DELETE user
+  PASS  delete-user
+        
+
+=== done ===
